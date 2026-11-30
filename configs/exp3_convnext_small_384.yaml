@@ -1,0 +1,10 @@
+# Stronger encoder: ConvNeXt-Small (ImageNet-1k), 384x384, full augmentations.
+_base_: base.yaml
+name: exp3_convnext_small_384
+
+model:
+  encoder: convnext_small.fb_in1k
+  drop_path_rate: 0.1
+
+train:
+  epochs: 40

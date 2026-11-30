@@ -1,0 +1,77 @@
+# Defaults shared by all experiments (an experiment file sets `_base_: base.yaml` and overrides keys).
+name: base
+seed: 42
+
+data:
+  dataset: birdseg          # name in birdseg.data.DATASET_REGISTRY
+  image_size: 384           # network input: images are squash-resized to image_size x image_size
+  num_workers: 8
+  cache_in_memory: false    # keep JPEG/PNG bytes in RAM (useful on slow shared disks)
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  # GT masks are soft (0/51/102/153/204/255 = annotator agreement). One output channel per binarisation:
+  targets:
+    - {name: any, min_value: 1}          # value > 0
+    - {name: majority, min_value: 128}   # value > 127  <- main target (metric, checkpoint selection, prediction)
+    - {name: all, min_value: 255}        # value == 255
+  main_target: majority
+
+aug:
+  random_resized_crop: true
+  rrc_scale: [0.5, 1.0]
+  rrc_ratio: [0.75, 1.333]
+  hflip_p: 0.5
+  affine_p: 0.5
+  degrees: 15.0
+  translate: 0.05
+  scale: [0.9, 1.1]
+  color_jitter_p: 0.8
+  brightness: 0.3
+  contrast: 0.3
+  saturation: 0.3
+  hue: 0.05
+  grayscale_p: 0.05
+  blur_p: 0.1
+  blur_kernel: 5
+  blur_sigma: [0.1, 1.5]
+
+model:
+  name: unet
+  encoder: resnet34.tv_in1k   # timm name; ImageNet-1k weights
+  pretrained: true
+  decoder_channels: [256, 128, 64, 32, 16]
+  attention: false            # scSE in decoder blocks
+  input_skip: false           # extra full-resolution skip from the input image
+  input_skip_channels: 16
+  drop_path_rate: 0.0
+  head_bias_init: -2.0        # sigmoid(-2) ~ 0.12, the average share of bird pixels
+
+loss:
+  bce_weight: 1.0
+  dice_weight: 1.0
+  lovasz_weight: 0.0
+  target_weights: null        # equal weights for the three channels
+
+optim:
+  lr: 3.0e-4                  # decoder / head
+  encoder_lr_mult: 0.3        # encoder lr = lr * encoder_lr_mult
+  weight_decay: 1.0e-4
+  warmup_epochs: 1.0
+  warmup_start_factor: 0.01   # lr multiplier at the first step
+  min_lr_ratio: 0.01
+
+train:
+  epochs: 30
+  batch_size: 16
+  amp: auto                   # bf16 on Ampere+, fp16 on older CUDA GPUs, off on CPU/MPS
+  grad_clip: 1.0
+  ema_decay: 0.0
+  channels_last: true
+  log_every: 50
+  image_log_every: 5
+  deterministic: false
+
+infer:
+  batch_size: 16              # default --batch-size of evaluate.py / predict.py
+  threshold: 0.5
+  tta_hflip: false

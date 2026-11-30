@@ -1,0 +1,35 @@
+{
+  "run": "exp1_resnet34_256",
+  "best_epoch": 19,
+  "best_val_iou": 0.9072816165232567,
+  "main_target": "majority",
+  "val_at_best": {
+    "epoch": 19,
+    "lr": 9.65344839320227e-05,
+    "time_s": 71.30191397666931,
+    "train_loss": 0.10585933521988287,
+    "train_bce": 0.03460706528952883,
+    "train_dice": 0.07125226955283896,
+    "val_loss": 0.16479154348712557,
+    "cross/all_vs_any": 0.6709660540602922,
+    "cross/all_vs_majority": 0.8228887744073619,
+    "cross/any_vs_all": 0.6488360457328971,
+    "cross/any_vs_majority": 0.8106408353557315,
+    "cross/majority_vs_all": 0.7769969058315124,
+    "cross/majority_vs_any": 0.7886785379668126,
+    "iou/all": 0.8309967575316295,
+    "iou/any": 0.8433765123465833,
+    "iou/majority": 0.9072816165232567
+  },
+  "epochs": 30,
+  "train_time_min_this_session": 41.198680233955386,
+  "params_m": 24.436659,
+  "env": {
+    "python": "3.11.13",
+    "torch": "2.9.1+cu128",
+    "torchvision": "0.24.1+cu128",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+    "cuda": "12.8",
+    "gpu": "NVIDIA A100-PCIE-40GB"
+  }
+}

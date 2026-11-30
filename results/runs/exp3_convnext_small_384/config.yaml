@@ -1,0 +1,83 @@
+name: exp3_convnext_small_384
+seed: 42
+data:
+  image_size: 384
+  num_workers: 8
+  cache_in_memory: true
+  mean:
+  - 0.485
+  - 0.456
+  - 0.406
+  std:
+  - 0.229
+  - 0.224
+  - 0.225
+  targets:
+  - name: any
+    min_value: 1
+  - name: majority
+    min_value: 128
+  - name: all
+    min_value: 255
+  main_target: majority
+aug:
+  random_resized_crop: true
+  rrc_scale:
+  - 0.5
+  - 1.0
+  rrc_ratio:
+  - 0.75
+  - 1.333
+  hflip_p: 0.5
+  affine_p: 0.5
+  degrees: 15.0
+  translate: 0.05
+  scale:
+  - 0.9
+  - 1.1
+  color_jitter_p: 0.8
+  brightness: 0.3
+  contrast: 0.3
+  saturation: 0.3
+  hue: 0.05
+  grayscale_p: 0.05
+  blur_p: 0.1
+model:
+  name: unet
+  encoder: convnext_small.fb_in1k
+  pretrained: true
+  decoder_channels:
+  - 256
+  - 128
+  - 64
+  - 32
+  - 16
+  attention: false
+  input_skip: false
+  input_skip_channels: 16
+  drop_path_rate: 0.1
+loss:
+  bce_weight: 1.0
+  dice_weight: 1.0
+  lovasz_weight: 0.0
+  target_weights: null
+optim:
+  lr: 0.0003
+  encoder_lr_mult: 0.3
+  weight_decay: 0.0001
+  warmup_epochs: 1.0
+  min_lr_ratio: 0.01
+train:
+  epochs: 40
+  batch_size: 16
+  amp: auto
+  grad_clip: 1.0
+  ema_decay: 0.0
+  channels_last: true
+  log_every: 50
+  image_log_every: 5
+  deterministic: false
+infer:
+  batch_size: 16
+  threshold: 0.5
+  tta_hflip: false

@@ -1,0 +1,66 @@
+{
+  "device": "Apple M5 Pro (cpu)",
+  "device_type": "cpu",
+  "n_images": 200,
+  "batch_size": 1,
+  "repeats": 3,
+  "warmup_batches": 5,
+  "threads": 5,
+  "target": "majority",
+  "target_channel": 1,
+  "tta": false,
+  "reference": "fp32",
+  "results": {
+    "fp32": {
+      "ms_per_image": 1568.9639106949714,
+      "ms_per_image_std": 21.013946710382047,
+      "ms_per_image_median": 1563.6615512502613,
+      "ms_per_image_runs": [
+        1546.291,
+        1596.939,
+        1563.662
+      ],
+      "iou": 0.9316991520155472,
+      "iou_all_rules": {
+        "any": 0.8334148767132038,
+        "majority": 0.9316991520155472,
+        "all": 0.8142285853862871
+      },
+      "mask_iou_vs_reference": 1.0,
+      "speedup_vs_reference": 1.0,
+      "iou_delta_vs_reference": 0.0
+    },
+    "onnx": {
+      "ms_per_image": 190.0908171515524,
+      "ms_per_image_std": 2.5013857218725497,
+      "ms_per_image_median": 191.52935249963775,
+      "ms_per_image_runs": [
+        192.17,
+        191.529,
+        186.573
+      ],
+      "iou": 0.9316992180786811,
+      "iou_all_rules": {
+        "any": 0.8334149412799249,
+        "majority": 0.9316992180786811,
+        "all": 0.8142286451046334
+      },
+      "mask_iou_vs_reference": 0.9999999239555293,
+      "speedup_vs_reference": 8.253759619772135,
+      "iou_delta_vs_reference": 6.60631338522677e-08
+    }
+  },
+  "checkpoint": "runs_local/exp4_convnext_small_448_ema/best.pt",
+  "precision_flags": {
+    "cudnn_allow_tf32": true,
+    "matmul_precision": "highest",
+    "onnxruntime": "1.32.0"
+  },
+  "env": {
+    "python": "3.12.14",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "timm": "1.0.31",
+    "platform": "macOS-26.6.2-arm64-arm-64bit"
+  }
+}

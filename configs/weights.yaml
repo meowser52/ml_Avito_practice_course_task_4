@@ -1,0 +1,4 @@
+# Released exp4 checkpoint, downloaded by scripts/download_weights.py
+url: https://github.com/meowser52/ml_Avito_practice_course_task_4/releases/download/v1.0/best.pt
+path: weights/best.pt
+sha256: a9b4514e28aeb9deefa8801b9d94bd0072efd6698e0e8f285707f7e5aa45a7af

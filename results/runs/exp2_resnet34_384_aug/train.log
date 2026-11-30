@@ -1,0 +1,52 @@
+16:16:24 INFO __main__: Config configs/exp2_resnet34_384_aug.yaml, overrides ['data.cache_in_memory=true']
+16:16:25 INFO birdseg.trainer: Run dir /home/meowser52/aaa_hw4/runs/exp2_resnet34_384_aug | device cuda | amp torch.bfloat16 | env {'python': '3.11.13', 'torch': '2.9.1+cu128', 'torchvision': '0.24.1+cu128', 'platform': 'Linux-5.15.0-139-generic-x86_64-with-glibc2.31', 'cuda': '12.8', 'gpu': 'NVIDIA A100-PCIE-40GB'}
+16:16:25 INFO birdseg.data: /home/meowser52/aaa_hw4/extract/data/train: 8382 image/mask pairs
+16:16:25 INFO birdseg.data: /home/meowser52/aaa_hw4/extract/data/val: 1406 image/mask pairs
+16:16:27 INFO birdseg.data: Cached 19576 files (944.5 MB) in memory
+16:16:27 INFO timm.models._builder: Loading pretrained weights from Hugging Face hub (timm/resnet34.tv_in1k)
+16:16:27 INFO httpx: HTTP Request: HEAD https://huggingface.co/timm/resnet34.tv_in1k/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+16:16:28 INFO httpx: HTTP Request: GET https://huggingface.co/api/models/timm/resnet34.tv_in1k/xet-read-token/1b7b21cca82ff974d341713f777bf740c2db38c4 "HTTP/1.1 200 OK"
+16:16:34 INFO timm.models._hub: [timm/resnet34.tv_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+16:16:34 INFO timm.models._builder: Missing keys (fc.weight, fc.bias) discovered while loading pretrained weights. This is expected if model is being adapted.
+16:16:34 INFO birdseg.model: Built unet (resnet34.tv_in1k), 24.4M parameters
+16:18:42 INFO birdseg.trainer: epoch 1/40 | train 0.5578 | val 0.2285 | IoU any=0.8119 majority=0.8619 all=0.7999 | 110s *best*
+16:20:05 INFO birdseg.trainer: epoch 2/40 | train 0.2209 | val 0.1753 | IoU any=0.8313 majority=0.8897 all=0.8206 | 75s *best*
+16:21:18 INFO birdseg.trainer: epoch 3/40 | train 0.1982 | val 0.1708 | IoU any=0.8328 majority=0.8895 all=0.8192 | 72s
+16:22:19 INFO birdseg.trainer: epoch 4/40 | train 0.1891 | val 0.1754 | IoU any=0.8262 majority=0.8865 all=0.8223 | 61s
+16:23:28 INFO birdseg.trainer: epoch 5/40 | train 0.1837 | val 0.1637 | IoU any=0.8358 majority=0.9008 all=0.8300 | 61s *best*
+16:24:29 INFO birdseg.trainer: epoch 6/40 | train 0.1783 | val 0.1640 | IoU any=0.8356 majority=0.8968 all=0.8302 | 61s
+16:25:38 INFO birdseg.trainer: epoch 7/40 | train 0.1727 | val 0.1559 | IoU any=0.8422 majority=0.9047 all=0.8306 | 63s *best*
+16:26:40 INFO birdseg.trainer: epoch 8/40 | train 0.1697 | val 0.1606 | IoU any=0.8367 majority=0.9015 all=0.8327 | 61s
+16:27:41 INFO birdseg.trainer: epoch 9/40 | train 0.1685 | val 0.1581 | IoU any=0.8426 majority=0.9046 all=0.8293 | 61s
+16:28:52 INFO birdseg.trainer: epoch 10/40 | train 0.1665 | val 0.1554 | IoU any=0.8422 majority=0.9070 all=0.8331 | 62s *best*
+16:30:01 INFO birdseg.trainer: epoch 11/40 | train 0.1630 | val 0.1522 | IoU any=0.8447 majority=0.9087 all=0.8372 | 62s *best*
+16:31:04 INFO birdseg.trainer: epoch 12/40 | train 0.1628 | val 0.1581 | IoU any=0.8451 majority=0.9066 all=0.8299 | 63s
+16:32:15 INFO birdseg.trainer: epoch 13/40 | train 0.1608 | val 0.1513 | IoU any=0.8483 majority=0.9094 all=0.8366 | 65s *best*
+16:34:40 INFO birdseg.trainer: epoch 14/40 | train 0.1565 | val 0.1516 | IoU any=0.8476 majority=0.9085 all=0.8352 | 134s
+16:36:54 INFO birdseg.trainer: epoch 15/40 | train 0.1554 | val 0.1537 | IoU any=0.8483 majority=0.9108 all=0.8332 | 121s *best*
+16:38:09 INFO birdseg.trainer: epoch 16/40 | train 0.1543 | val 0.1495 | IoU any=0.8500 majority=0.9108 all=0.8352 | 61s *best*
+16:41:04 INFO birdseg.trainer: epoch 17/40 | train 0.1534 | val 0.1488 | IoU any=0.8490 majority=0.9134 all=0.8389 | 147s *best*
+16:43:04 INFO birdseg.trainer: epoch 18/40 | train 0.1510 | val 0.1534 | IoU any=0.8413 majority=0.9088 all=0.8379 | 107s
+16:45:15 INFO birdseg.trainer: epoch 19/40 | train 0.1501 | val 0.1512 | IoU any=0.8446 majority=0.9096 all=0.8396 | 126s
+16:47:43 INFO birdseg.trainer: epoch 20/40 | train 0.1475 | val 0.1486 | IoU any=0.8498 majority=0.9127 all=0.8389 | 136s
+16:49:36 INFO birdseg.trainer: epoch 21/40 | train 0.1464 | val 0.1476 | IoU any=0.8503 majority=0.9145 all=0.8406 | 107s *best*
+16:52:18 INFO birdseg.trainer: epoch 22/40 | train 0.1445 | val 0.1481 | IoU any=0.8511 majority=0.9143 all=0.8375 | 162s
+16:54:26 INFO birdseg.trainer: epoch 23/40 | train 0.1425 | val 0.1482 | IoU any=0.8504 majority=0.9130 all=0.8383 | 111s
+16:56:54 INFO birdseg.trainer: epoch 24/40 | train 0.1400 | val 0.1486 | IoU any=0.8494 majority=0.9135 all=0.8395 | 142s
+16:59:20 INFO birdseg.trainer: epoch 25/40 | train 0.1391 | val 0.1486 | IoU any=0.8482 majority=0.9147 all=0.8397 | 139s *best*
+17:01:40 INFO birdseg.trainer: epoch 26/40 | train 0.1363 | val 0.1504 | IoU any=0.8449 majority=0.9145 all=0.8395 | 134s
+17:04:05 INFO birdseg.trainer: epoch 27/40 | train 0.1345 | val 0.1520 | IoU any=0.8453 majority=0.9120 all=0.8388 | 141s
+17:06:06 INFO birdseg.trainer: epoch 28/40 | train 0.1327 | val 0.1488 | IoU any=0.8500 majority=0.9146 all=0.8395 | 111s
+17:08:23 INFO birdseg.trainer: epoch 29/40 | train 0.1317 | val 0.1475 | IoU any=0.8505 majority=0.9162 all=0.8414 | 134s *best*
+17:10:33 INFO birdseg.trainer: epoch 30/40 | train 0.1299 | val 0.1480 | IoU any=0.8493 majority=0.9164 all=0.8419 | 123s *best*
+17:12:35 INFO birdseg.trainer: epoch 31/40 | train 0.1293 | val 0.1513 | IoU any=0.8441 majority=0.9144 all=0.8403 | 116s
+17:14:46 INFO birdseg.trainer: epoch 32/40 | train 0.1279 | val 0.1503 | IoU any=0.8475 majority=0.9155 all=0.8376 | 128s
+17:16:18 INFO birdseg.trainer: epoch 33/40 | train 0.1260 | val 0.1502 | IoU any=0.8470 majority=0.9156 all=0.8384 | 81s
+17:18:51 INFO birdseg.trainer: epoch 34/40 | train 0.1255 | val 0.1516 | IoU any=0.8461 majority=0.9158 all=0.8367 | 150s
+17:20:49 INFO birdseg.trainer: epoch 35/40 | train 0.1248 | val 0.1487 | IoU any=0.8517 majority=0.9164 all=0.8373 | 111s
+17:23:29 INFO birdseg.trainer: epoch 36/40 | train 0.1241 | val 0.1501 | IoU any=0.8483 majority=0.9165 all=0.8380 | 141s *best*
+17:25:26 INFO birdseg.trainer: epoch 37/40 | train 0.1243 | val 0.1496 | IoU any=0.8481 majority=0.9159 all=0.8397 | 112s
+17:27:51 INFO birdseg.trainer: epoch 38/40 | train 0.1228 | val 0.1507 | IoU any=0.8476 majority=0.9158 all=0.8382 | 137s
+17:29:56 INFO birdseg.trainer: epoch 39/40 | train 0.1230 | val 0.1500 | IoU any=0.8483 majority=0.9164 all=0.8379 | 122s
+17:32:10 INFO birdseg.trainer: epoch 40/40 | train 0.1227 | val 0.1503 | IoU any=0.8477 majority=0.9164 all=0.8383 | 128s
+17:32:10 INFO birdseg.trainer: Done: best iou/majority = 0.9165 at epoch 36 -> /home/meowser52/aaa_hw4/runs/exp2_resnet34_384_aug/best.pt

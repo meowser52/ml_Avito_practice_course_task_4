@@ -1,0 +1,9 @@
+# Same encoder, 384x384 input and the full augmentation set (crops, affine, colour, grayscale, blur).
+_base_: base.yaml
+name: exp2_resnet34_384_aug
+
+model:
+  encoder: resnet34.tv_in1k
+
+train:
+  epochs: 40

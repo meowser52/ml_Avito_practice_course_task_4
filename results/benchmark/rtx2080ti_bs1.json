@@ -1,0 +1,106 @@
+{
+  "device": "NVIDIA GeForce RTX 2080 Ti",
+  "device_type": "cuda",
+  "n_images": 1406,
+  "batch_size": 1,
+  "repeats": 3,
+  "warmup_batches": 30,
+  "threads": 48,
+  "target": "majority",
+  "target_channel": 1,
+  "tta": false,
+  "reference": "fp32",
+  "results": {
+    "fp32": {
+      "ms_per_image": 19.555999925544448,
+      "ms_per_image_std": 0.3412283631254624,
+      "ms_per_image_median": 19.66237939473912,
+      "ms_per_image_runs": [
+        19.91,
+        19.662,
+        19.095
+      ],
+      "iou": 0.9252125958942176,
+      "iou_all_rules": {
+        "any": 0.8028333392515282,
+        "majority": 0.9252125958942176,
+        "all": 0.7792549939842202
+      },
+      "mask_iou_vs_reference": 1.0,
+      "speedup_vs_reference": 1.0,
+      "iou_delta_vs_reference": 0.0
+    },
+    "fp16": {
+      "ms_per_image": 18.901735472266225,
+      "ms_per_image_std": 0.7793950004530601,
+      "ms_per_image_median": 18.363031253909526,
+      "ms_per_image_runs": [
+        20.004,
+        18.363,
+        18.338
+      ],
+      "iou": 0.9252112179395404,
+      "iou_all_rules": {
+        "any": 0.802810885560725,
+        "majority": 0.9252112179395404,
+        "all": 0.7792798549086916
+      },
+      "mask_iou_vs_reference": 0.9998988038734999,
+      "speedup_vs_reference": 1.034613988447685,
+      "iou_delta_vs_reference": -1.3779546771397477e-06
+    },
+    "fp16_compile": {
+      "ms_per_image": 12.78691871478174,
+      "ms_per_image_std": 1.3814348020088572,
+      "ms_per_image_median": 12.352471741792053,
+      "ms_per_image_runs": [
+        14.654,
+        12.352,
+        11.355
+      ],
+      "iou": 0.9252121006080186,
+      "iou_all_rules": {
+        "any": 0.8028057156097865,
+        "majority": 0.9252121006080186,
+        "all": 0.7792814759745788
+      },
+      "mask_iou_vs_reference": 0.9999055880912386,
+      "speedup_vs_reference": 1.5293754783110975,
+      "iou_delta_vs_reference": -4.952861989426793e-07
+    },
+    "fp16_cudagraphs": {
+      "ms_per_image": 8.692666432442588,
+      "ms_per_image_std": 0.298022006792222,
+      "ms_per_image_median": 8.805934817221871,
+      "ms_per_image_runs": [
+        8.806,
+        8.988,
+        8.284
+      ],
+      "iou": 0.9252121006080186,
+      "iou_all_rules": {
+        "any": 0.8028057156097865,
+        "majority": 0.9252121006080186,
+        "all": 0.7792814759745788
+      },
+      "mask_iou_vs_reference": 0.9999055880912386,
+      "speedup_vs_reference": 2.2497124533109836,
+      "iou_delta_vs_reference": -4.952861989426793e-07
+    }
+  },
+  "checkpoint": "/home/meowser52/aaa_hw4/runs/exp4_convnext_small_448_ema/best.pt",
+  "precision_flags": {
+    "cudnn_allow_tf32": true,
+    "matmul_precision": "highest",
+    "onnxruntime": "1.32.0"
+  },
+  "env": {
+    "python": "3.11.13",
+    "torch": "2.9.1+cu128",
+    "torchvision": "0.24.1+cu128",
+    "timm": "1.0.31",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti"
+  }
+}

@@ -1,0 +1,13 @@
+/data/
+/runs/
+/runs_local/
+/predictions/
+/weights/*.pt
+*.onnx
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+.claude/

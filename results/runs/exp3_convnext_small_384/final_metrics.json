@@ -1,0 +1,35 @@
+{
+  "run": "exp3_convnext_small_384",
+  "best_epoch": 29,
+  "best_val_iou": 0.9234301378657126,
+  "main_target": "majority",
+  "val_at_best": {
+    "epoch": 29,
+    "lr": 5.7581861724086486e-05,
+    "time_s": 105.95850944519043,
+    "train_loss": 0.09148487950146313,
+    "train_bce": 0.03833991637806022,
+    "train_dice": 0.05314496290615366,
+    "val_loss": 0.14910832297581528,
+    "cross/all_vs_any": 0.6685622322103975,
+    "cross/all_vs_majority": 0.8237629775855536,
+    "cross/any_vs_all": 0.6498237301206791,
+    "cross/any_vs_majority": 0.8163765500274577,
+    "cross/majority_vs_all": 0.7793362797112052,
+    "cross/majority_vs_any": 0.8019454604732226,
+    "iou/all": 0.8419593243951842,
+    "iou/any": 0.8589849216539239,
+    "iou/majority": 0.9234301378657126
+  },
+  "epochs": 40,
+  "train_time_min_this_session": 90.71914230187734,
+  "params_m": 53.563603,
+  "env": {
+    "python": "3.11.13",
+    "torch": "2.9.1+cu128",
+    "torchvision": "0.24.1+cu128",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+    "cuda": "12.8",
+    "gpu": "NVIDIA A100-PCIE-40GB"
+  }
+}

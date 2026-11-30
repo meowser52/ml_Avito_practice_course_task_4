@@ -1,0 +1,18 @@
+[project]
+name = "birdseg"
+version = "1.0.0"
+description = "Bird segmentation: U-Net decoder over an ImageNet-pretrained timm encoder"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["birdseg"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]

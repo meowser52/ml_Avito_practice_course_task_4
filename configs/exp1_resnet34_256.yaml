@@ -1,0 +1,19 @@
+# Baseline: ResNet-34 encoder, 256x256 input, only horizontal flips.
+_base_: base.yaml
+name: exp1_resnet34_256
+
+data:
+  image_size: 256
+
+aug:
+  random_resized_crop: false
+  affine_p: 0.0
+  color_jitter_p: 0.0
+  grayscale_p: 0.0
+  blur_p: 0.0
+
+model:
+  encoder: resnet34.tv_in1k
+
+train:
+  epochs: 30
